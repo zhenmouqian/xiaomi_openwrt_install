@@ -1,0 +1,12 @@
+{
+  "accounts": [
+    {
+      "name": "我的账号",
+      "cookie": "",
+      "stuid": "请填写米游社账号ID",
+      "stoken": "请填写已有的stoken",
+      "mid": "请填写v2_stoken对应的mid，旧版stoken可删除此项",
+      "games": ["genshin", "honkai_sr", "zzz"]
+    }
+  ]
+}

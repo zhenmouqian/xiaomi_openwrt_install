@@ -1,0 +1,5 @@
+/config.json
+/dist/
+*.log
+*.lock/
+.miyoushe-config-*

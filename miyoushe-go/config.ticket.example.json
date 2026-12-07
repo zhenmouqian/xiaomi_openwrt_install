@@ -1,0 +1,11 @@
+{
+  "accounts": [
+    {
+      "name": "我的账号",
+      "cookie": "",
+      "stuid": "请填写米游社账号ID即login_uid",
+      "login_ticket": "请填写刚登录后获取的有效login_ticket",
+      "games": ["genshin", "honkai_sr", "zzz"]
+    }
+  ]
+}

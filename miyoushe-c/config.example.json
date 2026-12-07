@@ -1,0 +1,9 @@
+{
+  "accounts": [
+    {
+      "name": "我的账号",
+      "cookie": "请填写从米游社获取的完整 Cookie",
+      "games": ["genshin", "honkai_sr", "zzz"]
+    }
+  ]
+}

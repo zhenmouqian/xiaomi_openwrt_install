@@ -1,0 +1,7 @@
+/vendor/
+/dist/
+/config.json
+*.lock/
+*.captcha-*.html
+*.tmp-*
+mys-selftest-*.json

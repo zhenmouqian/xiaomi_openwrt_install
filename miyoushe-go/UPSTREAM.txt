@@ -1,0 +1,9 @@
+https://github.com/Womsxd/MihoyoBBSTools
+Commit: 33a012d8f654b6392d55450d274fff44a0e4b4ee
+Protocol reference: gamecheckin.py, account.py, setting.py, tools.py
+License: MIT (see LICENSE)
+
+SMS/session protocol cross-check (independent Go implementation, no Python code bundled):
+https://github.com/idk500/zzzod-plugin-mys-checkin
+Reference commit: fd3cada746717a01e403826be28fef468a4b1484
+https://uigf.org/zh/mihoyo-api-collection/hoyolab/login/sms.html
