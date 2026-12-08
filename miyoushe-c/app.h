@@ -64,4 +64,11 @@ const Game *game_find(const char *id);
 int validate_games(cJSON *a);
 int sign_games(cJSON *a, bool status_only);
 int self_test(void);
+int kuro_run(bool login, bool status_only, bool check, int account_index);
+int kuro_self_test(void);
+int kuro_validate(cJSON *account, bool require_auth);
+int kuro_call(cJSON *account, const char *path, cJSON *form,
+              Response *response);
+int kuro_sign_account(cJSON *account, bool status_only);
+int kuro_apply_login(cJSON *account, const cJSON *data);
 #endif

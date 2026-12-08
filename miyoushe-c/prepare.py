@@ -50,4 +50,7 @@ licenses.mkdir(parents=True, exist_ok=True)
 shutil.copy2(mb / 'LICENSE', licenses / 'mbedtls-LICENSE.txt')
 shutil.copy2(cache / 'cJSON-1.7.19' / 'LICENSE', licenses / 'cJSON-LICENSE.txt')
 shutil.copy2(root / 'LICENSE', licenses / 'miyoushe-LICENSE.txt')
+for name in ['LICENSE-MIYOUSHE', 'LICENSE-KURO', 'LICENSE-KURO-LOGIN']:
+    if (root / name).exists():
+        shutil.copy2(root / name, licenses / (name + '.txt'))
 print('Zig:', cache / 'zig-x86_64-windows-0.15.2' / 'zig.exe')

@@ -1,0 +1,9 @@
+{
+  "accounts": [
+    {
+      "name": "库街区账号",
+      "token": "请填写已有Token，或直接使用--platform kuro --login登录",
+      "games": ["wuwa", "pgr"]
+    }
+  ]
+}

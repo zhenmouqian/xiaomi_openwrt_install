@@ -7,7 +7,7 @@ p.add_argument('--target', default='aarch64-linux-musl', choices=['aarch64-linux
 a = p.parse_args()
 root = pathlib.Path(__file__).resolve().parent
 mb = root / 'vendor' / 'mbedtls'
-sources = [root / n for n in ['main.c', 'net.c', 'auth.c', 'sms.c', 'sign.c', 'tests.c']]
+sources = [root / n for n in ['main.c', 'net.c', 'auth.c', 'sms.c', 'sign.c', 'tests.c', 'kuro.c', 'kuro_tests.c']]
 sources += [root / 'vendor' / 'cJSON.c'] + sorted((mb / 'library').glob('*.c'))
 sources += [mb / '3rdparty/everest/library' / n for n in ['everest.c', 'x25519.c', 'Hacl_Curve25519_joined.c']]
 sources += [mb / '3rdparty/p256-m/p256-m_driver_entrypoints.c', mb / '3rdparty/p256-m/p256-m/p256-m.c']

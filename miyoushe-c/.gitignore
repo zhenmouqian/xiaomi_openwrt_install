@@ -1,6 +1,7 @@
 /vendor/
 /dist/
 /config.json
+/kuro.json
 *.lock/
 *.captcha-*.html
 *.tmp-*

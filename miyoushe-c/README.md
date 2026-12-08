@@ -1,5 +1,69 @@
 # 米游社游戏签到 C 版
 
+现已加入实验性的库街区模块：鸣潮、战双帕弥什。默认仍为米游社，使用 `--platform kuro` 切换。
+
+## 库街区：首次使用
+
+上传新版 `dist/miyoushe-sign-c-arm64` 到原目录，覆盖旧程序即可。米游社配置和命令不需要改变。
+库街区默认使用独立的 `kuro.json`，不复用或覆盖米游社的 `config.json`。
+
+```sh
+cd /root/miyoushe-sign
+chmod 700 miyoushe-sign-c-arm64
+./miyoushe-sign-c-arm64 --self-test
+./miyoushe-sign-c-arm64 --platform kuro --login
+```
+
+登录交互：
+
+1. 输入中国大陆手机号。
+2. 如果已在库街区官方网页获取到短信验证码，可直接输入；这条旧方式由上游提供，但上游明确提示可能失效。网页只取短信码，不要再点击登录。
+3. 否则直接回车：程序生成极验验证 HTML。下载到电脑，用浏览器打开并手动完成验证，将结果 JSON 粘回终端，程序再发送短信。
+4. 输入短信码，程序获取 token 和社区账号 userId，并保存到 kuro.json。手机号和短信码不落盘。
+
+图形验证页面只包含公开的验证码应用 ID，不包含手机号、短信码或账号 token。正常退出后删除。
+不移植上游的自动解题/模拟轨迹功能，不调用验证码代解服务。
+登录失败不会覆盖磁盘上的旧凭证。库街区账号的服务端多设备登录策略可能使已有会话失效，遇到登录态变化需要重新认证。
+
+查看登录和角色绑定（不会提交游戏签到）：
+
+```sh
+./miyoushe-sign-c-arm64 --platform kuro --status
+```
+
+注意：库街区的 `--status` **只检查登录与角色绑定，不判断今日是否已签到**。它不是米游社状态查询接口的等价实现。
+
+正式进行鸣潮、战双游戏签到：
+
+```sh
+./miyoushe-sign-c-arm64 --platform kuro
+```
+
+默认两个游戏都启用，修改 kuro.json 的 games 数组可以只保留 `wuwa`（鸣潮）或 `pgr`（战双）。
+自动查询绑定角色并逐个处理；服务器优先使用角色返回值。若接口未返回，使用上游默认值。
+若服务器不符，可以给账号增加 `"server_ids": {"pgr":"实际服务器ID", "wuwa":"实际服务器ID"}`，手工值优先。
+`user_id` 是社区账号 ID，不是游戏角色 UID；通常登录时自动保存，导入 token 时可由接口补全。
+
+已有 token 可参考 `kuro.example.json`。多账号仍用 accounts 数组，登录账号 2：
+
+```sh
+./miyoushe-sign-c-arm64 --platform kuro --login --account 2
+./miyoushe-sign-c-arm64 --platform kuro --check-config
+./miyoushe-sign-c-arm64 --platform kuro --list-games
+```
+
+不移植库街区社区签到、点赞、浏览、分享或自动补签。这里仅实现游戏每日签到。
+成功判断依据上游 API code：200 为接口返回成功，1511 为今日已签；不宣称已独立回查验证奖励。
+220 为 token 失效，需要重新 --login。在这两个上游项目中没有可复用的 token 自动续期流程，因此库街区不支持 --refresh-cookie。
+
+确认手动签到成功后，可在原米游社 cron 之外单独添加（路由器本地时间 08:20）：
+
+```cron
+20 8 * * * /root/miyoushe-sign/miyoushe-sign-c-arm64 --platform kuro --config /root/miyoushe-sign/kuro.json > /tmp/kuro-sign.log 2>&1
+```
+
+库街区配置、Token、临时验证码页面均不会纳入 Git。真实短信、真实角色和路由器运行仍需实测。
+
 为 ARM64 OpenWrt 编译的独立静态程序，包含 HTTPS、RSA、签名及 JSON 处理。
 无需安装 Go、Python、curl、openssl 命令或额外动态库。仍需要系统 CA 证书、正确时间和互联网连接。
 不会关闭 HTTPS 证书和主机名验证，不跟随重定向，不发送未配置的社区任务。
@@ -101,5 +165,6 @@ Windows 版用于同源测试；若需在 Windows 联网，须通过 SSL_CERT_FI
 ## 来源与许可证
 
 游戏协议参考 Womsxd/MihoyoBBSTools（MIT），手机号及网页登录会话协议与现有 Go 实现一致。
+库街区模块参考 mxyooR/Kuro-autosignin（GPL-3.0）及 mxyooR/Kuro_login（MIT），组合程序按 GPL-3.0-or-later 发布；原米游社部分的 MIT 许可证保存在 LICENSE-MIYOUSHE。
 程序使用 Mbed TLS（选择 Apache-2.0）和 cJSON（MIT）。许可证及归属见 `dist/licenses/`、`NOTICE.md`。
 不包含第三方账号凭证，不调用验证码代解服务。

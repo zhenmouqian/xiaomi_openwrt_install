@@ -1,0 +1,5 @@
+Kuro game check-in: https://github.com/mxyooR/Kuro-autosignin
+Commit: a3347962dadd036ea898f03c45ab273df0a00d15
+Kuro login: https://github.com/mxyooR/Kuro_login
+Commit: df706bb9a277cd22480aecb1ed99b42a877de10f
+Only game daily sign-in and manual-human-verification SMS login are ported. No forum tasks or automatic CAPTCHA solver.

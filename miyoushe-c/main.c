@@ -24,7 +24,8 @@ static void cleanup(void) {
   crypto_free();
 }
 static void help(void) {
-  puts("米游社游戏签到 C 版\n  --config FILE       配置路径（默认 "
+  puts("米游社 / 库街区游戏签到 C 版\n  --platform NAME     miyoushe（默认）或 "
+       "kuro（库街区）\n  --config FILE       配置路径（默认 "
        "config.json）\n  --login             手机号短信登录并保存，不签到\n  "
        "--account N         登录要保存的账号序号（默认 1）\n  --status         "
        "   查询游戏签到状态，不提交签到\n  --refresh-cookie    获取/刷新并保存 "
@@ -35,11 +36,16 @@ static void help(void) {
 int main(int argc, char **argv) {
   bool login = false, status = false, refresh_only = false, check = false,
        list = false, self = false;
+  const char *platform = "miyoushe";
+  bool explicit_config = false;
   int index = 1;
   for (int i = 1; i < argc; i++) {
-    if (!strcmp(argv[i], "--config") && i + 1 < argc)
+    if (!strcmp(argv[i], "--platform") && i + 1 < argc)
+      platform = argv[++i];
+    else if (!strcmp(argv[i], "--config") && i + 1 < argc) {
       config_path = argv[++i];
-    else if (!strcmp(argv[i], "--account") && i + 1 < argc) {
+      explicit_config = true;
+    } else if (!strcmp(argv[i], "--account") && i + 1 < argc) {
       char *end;
       long n = strtol(argv[++i], &end, 10);
       if (*end || n < 1 || n > 10000) {
@@ -67,6 +73,18 @@ int main(int argc, char **argv) {
       return 2;
     }
   }
+  bool kuro = !strcmp(platform, "kuro");
+  if (!kuro && strcmp(platform, "miyoushe")) {
+    fprintf(stderr, "平台只支持 miyoushe 或 kuro\n");
+    return 2;
+  }
+  if (kuro && !explicit_config)
+    config_path = "kuro.json";
+  if (kuro && refresh_only) {
+    fprintf(stderr, "库街区使用 Token，目前无可靠续期接口；失效后请使用 "
+                    "--platform kuro --login 重新登录\n");
+    return 2;
+  }
   if ((int)login + (int)status + (int)refresh_only + (int)check + (int)list +
           (int)self >
       1) {
@@ -75,6 +93,10 @@ int main(int argc, char **argv) {
   }
   atexit(cleanup);
   if (list) {
+    if (kuro) {
+      puts("wuwa               鸣潮\npgr                战双帕弥什");
+      return 0;
+    }
     for (int i = 0; i < 6; i++)
       printf("%-18s %s\n", games[i].id, games[i].name);
     return 0;
@@ -82,6 +104,8 @@ int main(int argc, char **argv) {
   if (self) {
     local_tests = true;
     int rc = self_test();
+    if (!rc)
+      rc = kuro_self_test();
     if (rc) {
       fprintf(stderr, "自检失败：%s\n", problem);
       return 1;
@@ -106,6 +130,8 @@ int main(int argc, char **argv) {
       return 2;
     }
   }
+  if (kuro)
+    return kuro_run(login, status, check, index);
   config = load_config(config_path, login);
   if (!config) {
     fprintf(stderr, "%s\n", problem);
